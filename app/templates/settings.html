@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Настройки — FinanceTracker{% endblock %}
+{% block page_title %}Настройки{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="settings-section">
+        <h2>Профиль пользователя</h2>
+
+        <div class="settings-field">
+            <label>Имя пользователя</label>
+            <input type="text" placeholder="Введите имя">
+        </div>
+
+        <div class="settings-field">
+            <label>Электронная почта</label>
+            <input type="email" placeholder="Введите email">
+        </div>
+
+        <button class="settings-btn">Сохранить изменения</button>
+    </div>
+
+    <div class="settings-section">
+        <h2>Настройки приложения</h2>
+
+        <div class="settings-option">
+            <div>
+                <strong>Валюта</strong>
+                <p>Основная валюта приложения</p>
+            </div>
+
+            <select>
+                <option>Российский рубль (₽)</option>
+                <option>Доллар ($)</option>
+                <option>Евро (€)</option>
+                <option>Белорусский рубль (Br)</option>
+            </select>
+        </div>
+
+        <div class="settings-option">
+            <div>
+                <strong>Тема оформления</strong>
+                <p>Внешний вид приложения</p>
+            </div>
+
+            <select>
+                <option>Тёмная</option>
+                <option>Светлая</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="settings-section">
+        <h2>Безопасность</h2>
+
+        <div class="settings-field">
+            <label>Новый пароль</label>
+            <input type="password" placeholder="Введите новый пароль">
+        </div>
+
+        <button class="settings-btn">Изменить пароль</button>
+    </div>
+
+</div>
+
+{% endblock %}

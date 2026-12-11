@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Главная — FinanceTracker{% endblock %}
+{% block page_title %}Добро пожаловать!{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+    <div class="dashboard-cards">
+
+        <div class="stat-card">
+            <span class="stat-label">Текущий баланс</span>
+            <h2>125 450 ₽</h2>
+            <span class="stat-change positive">+12% за месяц</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Доходы</span>
+            <h2>85 000 ₽</h2>
+            <span class="stat-change positive">+8% за месяц</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Расходы</span>
+            <h2>32 500 ₽</h2>
+            <span class="stat-change negative">+5% за месяц</span>
+        </div>
+
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Финансовая статистика</h2>
+        <p>Здесь будет график доходов и расходов.</p>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Последние операции</h2>
+
+        <div class="transaction-row">
+            <span>Зарплата</span>
+            <span class="positive">+85 000 ₽</span>
+        </div>
+
+        <div class="transaction-row">
+            <span>Продукты</span>
+            <span class="negative">-4 500 ₽</span>
+        </div>
+
+        <div class="transaction-row">
+            <span>Транспорт</span>
+            <span class="negative">-2 000 ₽</span>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
