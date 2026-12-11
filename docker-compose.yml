@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: finance_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/finance_db
+      - SECRET_KEY=super-secret-key-123
+    depends_on:
+      - db
+    # Применяем миграции и запускаем сервер
+    command: >
+      sh -c "python -m flask --app run db upgrade &&
+             gunicorn --bind 0.0.0.0:5000 run:app"
+
+volumes:
+  postgres_data:
