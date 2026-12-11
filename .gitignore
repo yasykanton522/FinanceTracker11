@@ -1,7 +1,11 @@
-﻿.venv/
+
+.venv/
 venv/
 __pycache__/
 *.pyc
+*.pyo
+*.py[cod]
+*.env
 .env
 instance/
 *.db

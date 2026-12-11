@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Аналитика — FinanceTracker{% endblock %}
+{% block page_title %}Аналитика{% endblock %}
+
+{% block content %}
+
+<div class="analytics-page">
+
+    <div class="analytics-summary">
+
+        <div class="analytics-card">
+            <span>Общий доход</span>
+            <h2 class="positive">85 000 ₽</h2>
+            <p>За текущий месяц</p>
+        </div>
+
+        <div class="analytics-card">
+            <span>Общие расходы</span>
+            <h2 class="negative">32 500 ₽</h2>
+            <p>За текущий месяц</p>
+        </div>
+
+        <div class="analytics-card">
+            <span>Разница</span>
+            <h2>52 500 ₽</h2>
+            <p>Доходы минус расходы</p>
+        </div>
+
+    </div>
+
+    <div class="analytics-section">
+        <h2>Динамика финансов</h2>
+        <p>Здесь будет график изменения доходов и расходов.</p>
+
+        <div class="chart-placeholder">
+            <span>График доходов и расходов</span>
+        </div>
+    </div>
+
+    <div class="analytics-section">
+        <h2>Расходы по категориям</h2>
+
+        <div class="category-stat">
+            <span>Продукты</span>
+            <strong>12 000 ₽</strong>
+        </div>
+
+        <div class="category-stat">
+            <span>Развлечения</span>
+            <strong>8 500 ₽</strong>
+        </div>
+
+        <div class="category-stat">
+            <span>Транспорт</span>
+            <strong>3 000 ₽</strong>
+        </div>
+
+        <div class="category-stat">
+            <span>Покупки</span>
+            <strong>9 000 ₽</strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

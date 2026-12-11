@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}Операции — FinanceTracker{% endblock %}
+{% block page_title %}Операции{% endblock %}
+
+{% block content %}
+
+<div class="transactions-page">
+
+    <div class="transactions-header">
+        <div>
+            <h2>Все операции</h2>
+            <p>История ваших доходов и расходов</p>
+        </div>
+
+        <button class="add-transaction-btn">
+            + Добавить операцию
+        </button>
+    </div>
+
+    <div class="transaction-filters">
+
+        <input
+            type="text"
+            id="transactionSearch"
+            placeholder="Поиск операций..."
+        >
+
+        <select id="typeFilter">
+            <option value="all">Все операции</option>
+            <option value="income">Доходы</option>
+            <option value="expense">Расходы</option>
+        </select>
+
+        <select id="categoryFilter">
+            <option value="all">Все категории</option>
+            <option value="Доход">Доход</option>
+            <option value="Продукты">Продукты</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Развлечения">Развлечения</option>
+        </select>
+
+    </div>
+
+    <div class="transactions-table">
+
+        <div class="transactions-table-header">
+            <span>Название</span>
+            <span>Категория</span>
+            <span>Дата</span>
+            <span>Сумма</span>
+        </div>
+
+        <div class="transactions-table-row" data-type="income">
+            <span>Заработная плата</span>
+            <span>Доход</span>
+            <span>10.12.2026</span>
+            <span class="positive">+85 000 ₽</span>
+        </div>
+
+        <div class="transactions-table-row" data-type="expense">
+            <span>Покупка продуктов</span>
+            <span>Продукты</span>
+            <span>09.12.2026</span>
+            <span class="negative">-4 500 ₽</span>
+        </div>
+
+        <div class="transactions-table-row" data-type="expense">
+            <span>Такси</span>
+            <span>Транспорт</span>
+            <span>08.12.2026</span>
+            <span class="negative">-850 ₽</span>
+        </div>
+
+        <div class="transactions-table-row" data-type="income">
+            <span>Фриланс</span>
+            <span>Доход</span>
+            <span>07.12.2026</span>
+            <span class="positive">+12 000 ₽</span>
+        </div>
+
+        <div class="transactions-table-row" data-type="expense">
+            <span>Кино</span>
+            <span>Развлечения</span>
+            <span>06.12.2026</span>
+            <span class="negative">-1 200 ₽</span>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,34 +1,73 @@
+
 {% extends "base.html" %}
+
+{% block title %}Главная — FinanceTracker{% endblock %}
+{% block page_title %}Добро пожаловать!{% endblock %}
+
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Мои счета</h2>
-    <a href="{{ url_for('main.create_account') }}" class="btn btn-primary">+ Добавить счет</a>
-</div>
 
-<div class="row">
-    {% for account in accounts %}
-    <div class="col-md-4 mb-3">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">{{ account.name }}</h5>
-                <p class="card-text text-muted text-uppercase">{{ account.type }}</p>
-                <h4 class="text-success">{{ account.initial_balance }} {{ account.currency }}</h4>
-            </div>
+<div class="dashboard">
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-header">
+            <h2>Мои счета</h2>
+
+            <a href="{{ url_for('main.create_account') }}" class="auth-button">
+                + Добавить счёт
+            </a>
         </div>
+
+        <div class="dashboard-cards">
+
+            {% for account in accounts %}
+
+            <div class="stat-card">
+                <span class="stat-label">{{ account.name }}</span>
+
+                <h2>
+                    {{ account.initial_balance }} {{ account.currency }}
+                </h2>
+
+                <span class="stat-change">
+                    {{ account.type }}
+                </span>
+            </div>
+
+            {% else %}
+
+            <div class="dashboard-section">
+                <p>У вас пока нет счетов. Добавьте свой первый счёт.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
-    {% else %}
-    <div class="col-12">
-        <div class="alert alert-info">У вас пока нет счетов. Нажмите "Добавить счет", чтобы создать первый.</div>
+
+    <div class="dashboard-section">
+
+        <h2>Мои категории</h2>
+
+        {% for cat in categories %}
+
+        <div class="transaction-row">
+            <span>{{ cat.name }}</span>
+
+            <span>
+                {{ 'Расход' if cat.kind == 'expense' else 'Доход' }}
+            </span>
+        </div>
+
+        {% else %}
+
+        <p>Категории пока отсутствуют.</p>
+
+        {% endfor %}
+
     </div>
-    {% endfor %}
+
 </div>
 
-<div class="mt-5">
-    <h4>Ваши категории (созданы автоматически):</h4>
-    <ul class="list-group">
-        {% for cat in categories %}
-        <li class="list-group-item">{{ cat.name }} ({{ 'Расход' if cat.kind == 'expense' else 'Доход' }})</li>
-        {% endfor %}
-    </ul>
-</div>
 {% endblock %}
