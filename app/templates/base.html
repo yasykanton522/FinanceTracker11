@@ -4,16 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FinanceTracker11 — управление личными финансами">
-    <title>{% block title %}FinanceTracker11{% endblock %}</title>
+    <meta name="description" content="FinanceTracker — управление личными финансами">
+
+    <title>{% block title %}FinanceTracker{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
     <div class="app-container">
 
         <aside class="sidebar">
+
             <div class="logo">
                 <span class="logo-icon">F</span>
                 <span>FinanceTracker</span>
@@ -27,18 +30,37 @@
             </nav>
 
             <div class="sidebar-bottom">
+
                 <a href="/settings" class="nav-link">Настройки</a>
+
                 <div class="user-profile">
                     <div class="user-avatar">U</div>
+
                     <div>
-                        <div class="user-name">Пользователь</div>
+                        <div class="user-name">
+                            {% if current_user.is_authenticated %}
+                                {{ current_user.email }}
+                            {% else %}
+                                Пользователь
+                            {% endif %}
+                        </div>
+
                         <div class="user-role">Личный аккаунт</div>
                     </div>
                 </div>
+
+                {% if current_user.is_authenticated %}
+                    <a class="nav-link" href="{{ url_for('main.logout') }}">
+                        Выйти из аккаунта
+                    </a>
+                {% endif %}
+
             </div>
+
         </aside>
 
         <main class="main-content">
+
             <header class="topbar">
                 <div>
                     <h1>{% block page_title %}Главная{% endblock %}</h1>
@@ -47,12 +69,26 @@
             </header>
 
             <section class="page-content">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
                 {% block content %}{% endblock %}
+
             </section>
+
         </main>
 
     </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
 </body>
 </html>

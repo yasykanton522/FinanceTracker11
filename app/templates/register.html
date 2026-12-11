@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Регистрация — FinanceTracker</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body class="auth-body">
 
     <div class="auth-container">
@@ -17,37 +20,48 @@
             </div>
 
             <h1>Создать аккаунт</h1>
-            <p class="auth-subtitle">Начните управлять своими финансами</p>
 
-            <form>
+            <p class="auth-subtitle">
+                Начните управлять своими финансами
+            </p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
                 <div class="auth-field">
-                    <label for="username">Имя пользователя</label>
-                    <input type="text" id="username" placeholder="Ваше имя" required>
+                    {{ form.email.label }}
+                    {{ form.email(
+                        id="email",
+                        placeholder="example@mail.com"
+                    ) }}
                 </div>
 
                 <div class="auth-field">
-                    <label for="email">Электронная почта</label>
-                    <input type="email" id="email" placeholder="example@mail.com" required>
+                    {{ form.password.label }}
+                    {{ form.password(
+                        id="password",
+                        placeholder="Придумайте пароль"
+                    ) }}
                 </div>
 
                 <div class="auth-field">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" placeholder="Придумайте пароль" required>
+                    {{ form.confirm_password.label }}
+                    {{ form.confirm_password(
+                        id="confirmPassword",
+                        placeholder="Повторите пароль"
+                    ) }}
                 </div>
 
-                <div class="auth-field">
-                    <label for="confirmPassword">Повторите пароль</label>
-                    <input type="password" id="confirmPassword" placeholder="Повторите пароль" required>
-                </div>
-
-                <button type="button" class="auth-button">
+                <button type="submit" class="auth-button">
                     Зарегистрироваться
                 </button>
+
             </form>
 
             <div class="auth-footer">
                 Уже есть аккаунт?
-                <a href="/login">Войти</a>
+                <a href="{{ url_for('main.login') }}">Войти</a>
             </div>
 
         </div>

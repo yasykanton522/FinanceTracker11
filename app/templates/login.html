@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Вход — FinanceTracker</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body class="auth-body">
 
     <div class="auth-container">
@@ -17,31 +20,42 @@
             </div>
 
             <h1>С возвращением</h1>
-            <p class="auth-subtitle">Войдите в свой финансовый кабинет</p>
 
-            <form>
+            <p class="auth-subtitle">
+                Войдите в свой финансовый кабинет
+            </p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
                 <div class="auth-field">
-                    <label for="email">Электронная почта</label>
-                    <input type="email" id="email" placeholder="example@mail.com" required>
+                    {{ form.email.label }}
+                    {{ form.email(
+                        id="email",
+                        placeholder="example@mail.com"
+                    ) }}
                 </div>
 
                 <div class="auth-field">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" placeholder="Введите пароль" required>
+                    {{ form.password.label }}
+                    {{ form.password(
+                        id="password",
+                        placeholder="Введите пароль"
+                    ) }}
                 </div>
 
-                <div class="forgot-password">
-                    <a href="/forgot-password">Забыли пароль?</a>
-                </div>
-
-                <button type="button" class="auth-button">
+                <button type="submit" class="auth-button">
                     Войти в аккаунт
                 </button>
+
             </form>
 
             <div class="auth-footer">
                 Нет аккаунта?
-                <a href="/register">Зарегистрироваться</a>
+                <a href="{{ url_for('main.register') }}">
+                    Зарегистрироваться
+                </a>
             </div>
 
         </div>

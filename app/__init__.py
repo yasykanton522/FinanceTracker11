@@ -1,41 +1,25 @@
 
-from flask import Flask, render_template
+from flask import Flask
+from config import Config
+from .extensions import db, migrate, login_manager, mail
 
 
-def create_app():
+def create_app(config_class=Config):
     app = Flask(__name__)
+    app.config.from_object(config_class)
 
-    @app.route("/")
-    @app.route("/login")
-    def login():
-        return render_template("login.html")
+    db.init_app(app)
+    migrate.init_app(app, db)
+    login_manager.init_app(app)
+    mail.init_app(app)
 
-    @app.route("/register")
-    def register():
-        return render_template("register.html")
+    login_manager.login_view = "main.login"
+    login_manager.login_message = "Войдите, чтобы открыть эту страницу."
 
-    @app.route("/changed-password")
-    def changed_password():
-        return render_template("change_password.html")
+    from . import models
+    from . import finance_models
 
-    @app.route("/dashboard")
-    def dashboard():
-        return render_template("dashboard.html")
-
-    @app.route("/transactions")
-    def transactions():
-        return render_template("transactions.html")
-
-    @app.route("/budgets")
-    def budgets():
-        return render_template("budgets.html")
-
-    @app.route("/analytics")
-    def analytics():
-        return render_template("analytics.html")
-
-    @app.route("/settings")
-    def settings():
-        return render_template("settings.html")
+    from .routes import main_bp
+    app.register_blueprint(main_bp)
 
     return app
